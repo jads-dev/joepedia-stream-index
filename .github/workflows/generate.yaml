@@ -17,9 +17,9 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.2
+        uses: astral-sh/setup-uv@v10.4.0
         with:
-          version: "0.13.5"
+          version: "0.13.10"
           enable-cache: true
           python-version: "3.15"
 
@@ -27,18 +27,11 @@ jobs:
         run: uv sync --locked --all-extras
 
       - name: Generate wikitext.
-        run: uv run stream-index.py --download --update-wiki --lookup
+        run: uv run update-wiki --verbose --update-most-recent 50 --update-existing-games
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           MEDIAWIKI_BOT_USER: ${{ secrets.MEDIAWIKI_BOT_USER }}
           MEDIAWIKI_BOT_PASSWORD: ${{ secrets.MEDIAWIKI_BOT_PASSWORD }}
           IGDB_ID: ${{ secrets.IGDB_ID }}
           IGDB_SECRET: ${{ secrets.IGDB_SECRET }}
-          UPDATE_REASON: ${{ github.event_name == 'push' && 'the script was updated' || 'of a scheduled update' }}
-
-      - name: Upload generated wikitext.
-        uses: actions/upload-artifact@v7
-        with:
-          name: stream-index
-          path: stream-index.txt
-          compression-level: 9
+          UPDATE_REASON: ${{ github.event_name == 'push' && 'was updated' || 'ran on a schedule' }}

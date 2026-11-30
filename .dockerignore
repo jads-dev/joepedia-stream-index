@@ -1,0 +1,8 @@
+.env
+
+.zed
+
+# Python
+.venv
+__pycache__
+.ruff_cache

@@ -1,10 +1,8 @@
-*.csv
-stream-index.txt
-.ropeproject
-venv
 .env
 
-# Pywikibot
-*.lwp
-*.ctrl
-apicache
+.zed
+
+# Python
+.venv
+__pycache__
+.ruff_cache
