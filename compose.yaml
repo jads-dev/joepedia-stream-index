@@ -1,0 +1,35 @@
+name: "joepedia-stream-index"
+
+networks:
+  net:
+
+secrets:
+  igdb-id:
+    environment: IGDB_ID
+  igdb-secret:
+    environment: IGDB_SECRET
+  google-api-key:
+    environment: GOOGLE_API_KEY
+  wiki-user:
+    environment: MEDIAWIKI_BOT_USER
+  wiki-password:
+    environment: MEDIAWIKI_BOT_PASSWORD
+
+services:
+  update_wiki:
+    build:
+      context: "."
+    secrets:
+      - source: igdb-id
+      - source: igdb-secret
+      - source: google-api-key
+      - source: wiki-user
+      - source: wiki-password
+    environment:
+      IGDB_ID_FILE: "/run/secrets/igdb-id"
+      IGDB_SECRET_FILE: "/run/secrets/igdb-secret"
+      GOOGLE_API_KEY_FILE: "/run/secrets/google-api-key"
+      MEDIAWIKI_BOT_USER_FILE: "/run/secrets/wiki-user"
+      MEDIAWIKI_BOT_PASSWORD_FILE: "/run/secrets/wiki-password"
+    networks:
+      net:
